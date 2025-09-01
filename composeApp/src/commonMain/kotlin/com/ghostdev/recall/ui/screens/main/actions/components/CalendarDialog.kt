@@ -24,13 +24,22 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import com.ghostdev.recall.ui.theme.dmSansFontFamily
 import com.ghostdev.recall.ui.theme.optimaFontFamily
-import kotlinx.datetime.*
+import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.YearMonth
+import kotlinx.datetime.minus
+import kotlinx.datetime.plus
+import kotlinx.datetime.toLocalDateTime
 import org.jetbrains.compose.resources.painterResource
 import recall.composeapp.generated.resources.*
+import kotlin.time.Clock
 import kotlin.time.ExperimentalTime
+import kotlinx.datetime.format
+import kotlinx.datetime.format.char
 
-@OptIn(ExperimentalTime::class)
+
+@OptIn(ExperimentalTime::class, ExperimentalTime::class)
 @Composable
 fun CalendarDialog(
     onDismiss: () -> Unit,
@@ -39,8 +48,15 @@ fun CalendarDialog(
 ) {
     var selectedDate by remember { mutableStateOf<LocalDate?>(null) }
     var currentMonth by remember { 
-        val today = kotlin.time.Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).date
+        val today = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).date
         mutableStateOf(YearMonth(today.year, today.month))
+    }
+    val localDateFormatter = LocalDate.Format {
+        day()
+        char('/')
+        monthNumber()
+        char('/')
+        year()
     }
 
     Dialog(onDismissRequest = onDismiss) {
@@ -155,7 +171,7 @@ fun CalendarDialog(
                     items(daysInMonth) { day ->
                         if (day != null) {
                             val isSelected = selectedDate == day
-                            val isToday = day == kotlin.time.Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).date
+                            val isToday = day == Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).date
                             
                             Box(
                                 modifier = Modifier
@@ -227,11 +243,7 @@ fun CalendarDialog(
                         onClick = {
                             selectedDate?.let { date ->
                                 // Not an error, will run - caused by an old error report that hasn't cleared.
-                                val formattedDate = "%02d/%02d/%d".format(
-                                    date.day,
-                                    date.month.number,
-                                    date.year
-                                )
+                                val formattedDate = date.format(localDateFormatter)
                                 onDateSelected(formattedDate)
                             }
                         },
