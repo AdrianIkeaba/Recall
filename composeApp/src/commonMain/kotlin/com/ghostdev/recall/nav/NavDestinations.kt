@@ -38,4 +38,24 @@ sealed class NavDestinations {
 
     @Serializable
     data object Record
+
+
+    @Serializable
+    data object SubscriptionNav{
+        @Serializable
+        data object Subscription
+    }
+
+    @Serializable
+    data object SecurityNav{
+        @Serializable
+        data object Security
+    }
+
+    @Serializable
+    data object PersonalNav{
+        @Serializable
+        data object Personal
+    }
+
 }

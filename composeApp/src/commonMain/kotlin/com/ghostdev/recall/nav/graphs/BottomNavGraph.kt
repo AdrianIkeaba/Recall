@@ -33,6 +33,7 @@ import com.ghostdev.recall.ui.screens.main.actions.ActionsScreen
 import com.ghostdev.recall.ui.screens.main.actions.components.AddNewActionDialog
 import com.ghostdev.recall.ui.screens.main.home.HomeScreen
 import com.ghostdev.recall.ui.screens.main.settings.SettingsScreen
+import com.ghostdev.recall.ui.screens.subscription.SubscriptionScreen
 import dev.chrisbanes.haze.rememberHazeState
 
 fun NavGraphBuilder.bottomNavigationGraph(
@@ -101,6 +102,7 @@ private fun BottomNavContainer(
                             0 -> { }
                             1 -> showDialog = true
                             2 -> { }
+                            3 -> { }
                             else -> { }
                         }
                     }
@@ -156,7 +158,16 @@ private fun BottomNavContainer(
                 ) {
                     SettingsScreen(
                         innerPadding = PaddingValues(0.dp),
-                        hazeState = hazeState
+                        hazeState = hazeState,
+                        onNavigateToSubscriptionScreen = {
+                            navController.navigate(NavDestinations.SubscriptionNav)
+                        },
+                        onNavigateToSecurityScreen = {
+                            navController.navigate(NavDestinations.SecurityNav)
+                        },
+                        onNavigateToPersonalScreen = {
+                            navController.navigate(NavDestinations.PersonalNav)
+                        }
                     )
                 }
             }
@@ -219,5 +230,6 @@ private fun BottomNavContainer(
                 hazeState = hazeState
             )
         }
+
     }
 }
