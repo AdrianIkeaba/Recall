@@ -98,9 +98,7 @@ kotlin {
             implementation(libs.multiplatform.settings.no.arg)
 
             // --- Networking (Ktor - Common) ---
-            implementation(libs.ktor.client.core)
-            implementation(libs.ktor.client.content.negotiation)
-            implementation(libs.ktor.serialization.kotlinx.json)
+            implementation(libs.bundles.ktor)
 
             // --- Image Loading ---
             implementation(libs.coil.compose)
@@ -120,6 +118,12 @@ kotlin {
             // --- Haze (Glass morphism) ---
             implementation(libs.haze)
 
+            // Supabase
+            implementation("io.github.jan-tennert.supabase:postgrest-kt:2.0.0")
+            implementation("io.github.jan-tennert.supabase:storage-kt:2.0.0")
+            implementation("io.github.jan-tennert.supabase:auth-kt:2.0.0")
+            implementation("io.github.jan-tennert.supabase:realtime-kt:2.0.0")
+            implementation("io.github.jan-tennert.supabase:functions-kt:2.0.0")
 
         }
 
