@@ -1,8 +1,9 @@
-package com.ghostdev.recall.ui.screens.main.settings
+package com.ghostdev.recall.ui.screens.personal
 
 import androidx.compose.animation.AnimatedVisibilityScope
 import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.animation.SharedTransitionScope
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -29,12 +30,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.ghostdev.recall.ui.screens.main.settings.components.ChangePasswordDialog
+import com.ghostdev.recall.ui.screens.personal.components.ChangeEmailDialog
 import com.ghostdev.recall.ui.theme.Black
 import com.ghostdev.recall.ui.theme.GrayBackground
 import com.ghostdev.recall.ui.theme.LightGray
@@ -47,17 +49,18 @@ import recall.composeapp.generated.resources.Res
 import recall.composeapp.generated.resources.arrow_left
 import recall.composeapp.generated.resources.key
 import recall.composeapp.generated.resources.arrow_right
+import recall.composeapp.generated.resources.placeholder_user_image
 import recall.composeapp.generated.resources.profile_outline
 
 
 @OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
-fun SharedTransitionScope.SecurityScreen(
+fun SharedTransitionScope.PersonalScreen(
     innerPadding: PaddingValues,
     animatedVisibilityScope: AnimatedVisibilityScope,
     onBackClick: () -> Unit
 ) {
-    SecurityScreenContent(
+    PersonalScreenContent(
         innerPadding = innerPadding,
         animatedVisibilityScope = animatedVisibilityScope,
         onBackClick = onBackClick,
@@ -67,7 +70,7 @@ fun SharedTransitionScope.SecurityScreen(
 @OptIn(ExperimentalSharedTransitionApi::class)
 @Preview
 @Composable
-private fun SharedTransitionScope.SecurityScreenContent(
+private fun SharedTransitionScope.PersonalScreenContent(
     innerPadding: PaddingValues,
     animatedVisibilityScope: AnimatedVisibilityScope,
     onBackClick: () -> Unit
@@ -96,11 +99,11 @@ private fun SharedTransitionScope.SecurityScreenContent(
                     .padding(scaffoldPadding)
             ){
                 Column {
-                    LoggedInDetails()
+                    TopSection()
 
                     Spacer(modifier = Modifier.height(30.dp))
 
-                    ChangePassword()
+                    ChangeEmail()
                 }
 
 
@@ -110,87 +113,69 @@ private fun SharedTransitionScope.SecurityScreenContent(
     }
 }
 
+@Preview
 @Composable
-private fun LoggedInDetails(){
+private fun TopSection(){
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(14.dp))
-            .background(LightGray)
             .padding(14.dp)
     ){
-        Column(
+        Row(
             modifier  = Modifier
-                .fillMaxWidth()
+                .fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
         ){
-            Text(
-                text = "Where you're logged in",
-                fontFamily = dmSansFontFamily(),
-                fontSize = 14.sp,
-                fontWeight = FontWeight.SemiBold,
-                color = Black
-            )
-
-            Spacer(modifier = Modifier.height(10.dp))
-
-            Box(
+            Image(
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(14.dp))
-                    .background(White)
-                    .clickable{
-
-                    }
-                    .padding(vertical = 16.dp, horizontal = 12.dp)
+                    .size(56.dp)
+                    .scale(1f),
+                painter = painterResource(Res.drawable.placeholder_user_image),
+                contentDescription = null
+            )
+            Spacer(modifier = Modifier.width(15.dp))
+            Column(
+                modifier = Modifier
+                    .weight(1f),
+                verticalArrangement = Arrangement.Center
             ){
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ){
-                    Icon(
-                        painter = painterResource(Res.drawable.profile_outline),
-                        contentDescription = "logged in",
-                        modifier = Modifier.size(22.dp),
-                        tint = Color.Black
-                    )
-
-                    Spacer(modifier = Modifier.width(8.dp))
-
-                    Text(
-                        text = "iPhone 16 - Lagos, Nigeria",
-                        fontFamily = dmSansFontFamily(),
-                        fontSize = 14.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = Black,
-                        modifier = Modifier
-                            .weight(1f)
-                    )
-                }
+                Text(
+                    text = "Kosiso Okoye",
+                    fontFamily = dmSansFontFamily(),
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = Black
+                )
+                Text(
+                    text = "kosiokoye@gmail.com",
+                    fontFamily = dmSansFontFamily(),
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = Black.copy(alpha = 0.4f)
+                )
             }
-
         }
     }
 }
 
 @Composable
-private fun ChangePassword(){
+private fun ChangeEmail(){
 
-    var showChangePasswordDialog by remember { mutableStateOf(false) }
-    var password by remember { mutableStateOf("") }
-    var confirmPassword by remember { mutableStateOf("") }
+    var showChangeEmailDialog by remember { mutableStateOf(false) }
+    var email by remember { mutableStateOf("") }
+    var confirmEmail by remember { mutableStateOf("") }
 
-    if(showChangePasswordDialog){
-        ChangePasswordDialog(
-            password = password,
-            onPasswordChange = {
-                password = it
+    if(showChangeEmailDialog){
+        ChangeEmailDialog(
+            email = email,
+            onEmailChange = {
+                email = it
             },
-            confirmPassword = confirmPassword,
-            onConfirmPasswordChange = {
-                confirmPassword = it
+            confirmEmail = confirmEmail,
+            onConfirmEmailChange = {
+                confirmEmail = it
             },
-            onDismiss = { showChangePasswordDialog = false }
+            onDismiss = { showChangeEmailDialog = false }
         )
     }
 
@@ -206,7 +191,7 @@ private fun ChangePassword(){
                 .fillMaxWidth()
         ){
             Text(
-                text = "Password",
+                text = "Email",
                 fontFamily = dmSansFontFamily(),
                 fontSize = 14.sp,
                 fontWeight = FontWeight.SemiBold,
@@ -221,7 +206,7 @@ private fun ChangePassword(){
                     .clip(RoundedCornerShape(14.dp))
                     .background(White)
                     .clickable{
-                        showChangePasswordDialog = true
+                        showChangeEmailDialog = true
                     }
                     .padding(vertical = 16.dp, horizontal = 12.dp)
             ){
@@ -240,7 +225,7 @@ private fun ChangePassword(){
                     Spacer(modifier = Modifier.width(8.dp))
 
                     Text(
-                        text = "Change Password",
+                        text = "Change Email",
                         fontFamily = dmSansFontFamily(),
                         fontSize = 14.sp,
                         fontWeight = FontWeight.SemiBold,
@@ -286,7 +271,7 @@ private fun TopBar(
             )
             Spacer(modifier = Modifier.width(7.dp))
             Text(
-                text = "Security",
+                text = "Personal",
                 style = TextStyle(
                     fontSize = 18.sp,
                     fontFamily = optimaFontFamily(),

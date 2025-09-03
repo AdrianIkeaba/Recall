@@ -1,14 +1,20 @@
-package com.ghostdev.recall.ui.screens.main.settings.components
+package com.ghostdev.recall.ui.screens.security.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
@@ -27,15 +33,20 @@ import com.ghostdev.recall.ui.theme.Black
 import com.ghostdev.recall.ui.theme.LightGray
 import com.ghostdev.recall.ui.theme.White
 import com.ghostdev.recall.ui.theme.dmSansFontFamily
+import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
+import recall.composeapp.generated.resources.Res
+import recall.composeapp.generated.resources.circle_check_fill
+import recall.composeapp.generated.resources.circle_outline
+import recall.composeapp.generated.resources.dark_mode
 
 @Preview
 @Composable
-fun ChangeEmailDialog(
-    email: String,
-    onEmailChange: (String) -> Unit,
-    confirmEmail: String,
-    onConfirmEmailChange: (String) -> Unit,
+fun ChangePasswordDialog(
+    password: String,
+    onPasswordChange: (String) -> Unit,
+    confirmPassword: String,
+    onConfirmPasswordChange: (String) -> Unit,
     onDismiss: () -> Unit,
 ){
 
@@ -50,7 +61,7 @@ fun ChangeEmailDialog(
         ){
             Column {
                 Text(
-                    text = "Change Email",
+                    text = "Change Password",
                     fontFamily = dmSansFontFamily(),
                     fontSize = 14.sp,
                     fontWeight = FontWeight.SemiBold,
@@ -59,13 +70,13 @@ fun ChangeEmailDialog(
 
                 Spacer(modifier = Modifier.height(12.dp))
 
-                // New email
+                // New password
                 OutlinedTextField(
-                    value = email,
-                    onValueChange = onEmailChange,
+                    value = password,
+                    onValueChange = onPasswordChange,
                     placeholder = {
                         Text(
-                            text = "New email",
+                            text = "New password",
                             fontSize = 14.sp,
                             color = Color(0xFF7C7D7F)
                         )
@@ -90,13 +101,13 @@ fun ChangeEmailDialog(
                 
                 Spacer(modifier = Modifier.height(8.dp))
 
-                // Confirm New Email
+                // Confirm New Password
                 OutlinedTextField(
-                    value = confirmEmail,
-                    onValueChange = onConfirmEmailChange,
+                    value = confirmPassword,
+                    onValueChange = onConfirmPasswordChange,
                     placeholder = {
                         Text(
-                            text = "Confirm new email",
+                            text = "Confirm new password",
                             fontSize = 14.sp,
                             color = Color(0xFF7C7D7F)
                         )

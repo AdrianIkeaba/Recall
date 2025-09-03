@@ -33,6 +33,7 @@ import com.ghostdev.recall.ui.screens.main.actions.ActionsScreen
 import com.ghostdev.recall.ui.screens.main.actions.components.AddNewActionDialog
 import com.ghostdev.recall.ui.screens.main.home.HomeScreen
 import com.ghostdev.recall.ui.screens.main.settings.SettingsScreen
+import com.ghostdev.recall.ui.screens.subscription.SubscriptionScreen
 import dev.chrisbanes.haze.rememberHazeState
 
 fun NavGraphBuilder.bottomNavigationGraph(

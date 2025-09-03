@@ -1,4 +1,4 @@
-package com.ghostdev.recall.ui.screens.main.settings.components
+package com.ghostdev.recall.ui.screens.personal.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -31,11 +31,11 @@ import org.jetbrains.compose.ui.tooling.preview.Preview
 
 @Preview
 @Composable
-fun ChangePasswordDialog(
-    password: String,
-    onPasswordChange: (String) -> Unit,
-    confirmPassword: String,
-    onConfirmPasswordChange: (String) -> Unit,
+fun ChangeEmailDialog(
+    email: String,
+    onEmailChange: (String) -> Unit,
+    confirmEmail: String,
+    onConfirmEmailChange: (String) -> Unit,
     onDismiss: () -> Unit,
 ){
 
@@ -50,7 +50,7 @@ fun ChangePasswordDialog(
         ){
             Column {
                 Text(
-                    text = "Change Password",
+                    text = "Change Email",
                     fontFamily = dmSansFontFamily(),
                     fontSize = 14.sp,
                     fontWeight = FontWeight.SemiBold,
@@ -59,13 +59,13 @@ fun ChangePasswordDialog(
 
                 Spacer(modifier = Modifier.height(12.dp))
 
-                // New password
+                // New email
                 OutlinedTextField(
-                    value = password,
-                    onValueChange = onPasswordChange,
+                    value = email,
+                    onValueChange = onEmailChange,
                     placeholder = {
                         Text(
-                            text = "New password",
+                            text = "New email",
                             fontSize = 14.sp,
                             color = Color(0xFF7C7D7F)
                         )
@@ -90,13 +90,13 @@ fun ChangePasswordDialog(
                 
                 Spacer(modifier = Modifier.height(8.dp))
 
-                // Confirm New Password
+                // Confirm New Email
                 OutlinedTextField(
-                    value = confirmPassword,
-                    onValueChange = onConfirmPasswordChange,
+                    value = confirmEmail,
+                    onValueChange = onConfirmEmailChange,
                     placeholder = {
                         Text(
-                            text = "Confirm new password",
+                            text = "Confirm new email",
                             fontSize = 14.sp,
                             color = Color(0xFF7C7D7F)
                         )
