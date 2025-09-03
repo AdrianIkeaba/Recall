@@ -122,9 +122,6 @@ fun TopAppBar(
 
                     )
                 }
-                3 -> {
-                    // implemented in the subscription screen top bar function
-                }
                 else -> {
                     Text(
                         text = "That shouldn't happen...",
@@ -163,8 +160,8 @@ fun TopAppBar(
             1 -> {
                 Text(
                     modifier = Modifier
-                        .clickable { onActionButtonClick() }
                         .clip(RoundedCornerShape(50.dp))
+                        .clickable { onActionButtonClick() }
                         .padding(4.dp),
                     text = "+ New Action",
                     style = TextStyle(
@@ -183,8 +180,8 @@ fun TopAppBar(
                             color = Color.Black,
                             shape = RoundedCornerShape(30.dp)
                         )
-                        .clickable { onActionButtonClick() }
                         .padding(vertical = 8.dp, horizontal = 16.dp)
+                        .clickable { onActionButtonClick() }
                 ) {
                     Text(
                         text = "Log out",
@@ -196,9 +193,7 @@ fun TopAppBar(
                         )
                     )
                 }
-            }
-            3 -> {
-                // implemented in the subscription screen top bar function
+
             }
         }
     }
