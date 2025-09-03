@@ -1,5 +1,6 @@
 package com.ghostdev.recall.nav.graphs
 
+import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.foundation.layout.PaddingValues
@@ -20,7 +21,14 @@ fun NavGraphBuilder.securityNavGraph(
         startDestination = NavDestinations.SecurityNav.Security
     ) {
         with(sharedScope) {
-            composable<NavDestinations.SecurityNav.Security> { backStackEntry ->
+            composable<NavDestinations.SecurityNav.Security>(
+                enterTransition = {
+                    slideIntoContainer(AnimatedContentTransitionScope.SlideDirection.Left)
+                },
+                exitTransition = {
+                    slideOutOfContainer(AnimatedContentTransitionScope.SlideDirection.Right)
+                }
+            ){ backStackEntry ->
                 SecurityScreen(
                     innerPadding = padding,
                     animatedVisibilityScope = this,

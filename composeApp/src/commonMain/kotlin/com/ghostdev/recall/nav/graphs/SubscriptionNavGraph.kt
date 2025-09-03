@@ -1,5 +1,6 @@
 package com.ghostdev.recall.nav.graphs
 
+import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.foundation.layout.PaddingValues
@@ -19,8 +20,15 @@ fun NavGraphBuilder.subscriptionNavGraph(
     navigation<NavDestinations.SubscriptionNav>(
         startDestination = NavDestinations.SubscriptionNav.Subscription
     ) {
-        with(sharedScope) {
-            composable<NavDestinations.SubscriptionNav.Subscription> { backStackEntry ->
+        with(sharedScope){
+            composable<NavDestinations.SubscriptionNav.Subscription>(
+                enterTransition = {
+                    slideIntoContainer(AnimatedContentTransitionScope.SlideDirection.Left)
+                },
+                exitTransition = {
+                    slideOutOfContainer(AnimatedContentTransitionScope.SlideDirection.Right)
+                }
+            ){ backStackEntry ->
                 SubscriptionScreen(
                     innerPadding = padding,
                     animatedVisibilityScope = this,

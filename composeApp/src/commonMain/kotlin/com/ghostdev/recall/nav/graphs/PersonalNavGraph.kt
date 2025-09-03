@@ -1,5 +1,6 @@
 package com.ghostdev.recall.nav.graphs
 
+import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.foundation.layout.PaddingValues
@@ -20,7 +21,14 @@ fun NavGraphBuilder.personalNavGraph(
         startDestination = NavDestinations.PersonalNav.Personal
     ) {
         with(sharedScope) {
-            composable<NavDestinations.PersonalNav.Personal> { backStackEntry ->
+            composable<NavDestinations.PersonalNav.Personal>(
+                enterTransition = {
+                    slideIntoContainer(AnimatedContentTransitionScope.SlideDirection.Left)
+                },
+                exitTransition = {
+                    slideOutOfContainer(AnimatedContentTransitionScope.SlideDirection.Right)
+                }
+            ){ backStackEntry ->
                 PersonalScreen(
                     innerPadding = padding,
                     animatedVisibilityScope = this,
