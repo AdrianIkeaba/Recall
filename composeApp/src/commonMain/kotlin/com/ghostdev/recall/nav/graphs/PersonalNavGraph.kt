@@ -8,7 +8,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.navigation
 import com.ghostdev.recall.nav.NavDestinations
-import com.ghostdev.recall.ui.screens.personal.PersonalScreen
+import com.ghostdev.recall.ui.screens.main.settings.PersonalScreen
 
 @OptIn(ExperimentalSharedTransitionApi::class)
 fun NavGraphBuilder.personalNavGraph(

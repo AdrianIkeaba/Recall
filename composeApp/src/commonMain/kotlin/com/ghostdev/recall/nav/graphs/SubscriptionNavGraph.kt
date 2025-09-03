@@ -8,8 +8,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.navigation
 import com.ghostdev.recall.nav.NavDestinations
-import com.ghostdev.recall.ui.screens.SplashScreen
-import com.ghostdev.recall.ui.screens.subscription.SubscriptionScreen
+import com.ghostdev.recall.ui.screens.main.settings.SubscriptionScreen
 
 @OptIn(ExperimentalSharedTransitionApi::class)
 fun NavGraphBuilder.subscriptionNavGraph(
