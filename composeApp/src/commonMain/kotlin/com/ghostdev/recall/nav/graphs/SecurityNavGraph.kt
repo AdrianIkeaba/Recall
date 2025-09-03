@@ -9,7 +9,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.navigation
 import com.ghostdev.recall.nav.NavDestinations
-import com.ghostdev.recall.ui.screens.security.SecurityScreen
+import com.ghostdev.recall.ui.screens.main.settings.SecurityScreen
 
 @OptIn(ExperimentalSharedTransitionApi::class)
 fun NavGraphBuilder.securityNavGraph(
