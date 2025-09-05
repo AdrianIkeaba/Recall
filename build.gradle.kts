@@ -10,4 +10,5 @@ plugins {
     alias(libs.plugins.googleFirebaseCrashlytics) apply false
     alias(libs.plugins.ksp)
     alias(libs.plugins.room)
+    id("com.codingfeline.buildkonfig") version "0.17.1" apply false
 }

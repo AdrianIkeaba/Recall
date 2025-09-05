@@ -25,13 +25,17 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -42,9 +46,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.ghostdev.recall.ui.components.BaseFilledButton
 import com.ghostdev.recall.ui.theme.dmSansFontFamily
 import com.ghostdev.recall.ui.theme.optimaFontFamily
+import com.ghostdev.recall.ui.viewmodels.AuthViewmodel
+import io.github.aakira.napier.Napier
+import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.painterResource
 import recall.composeapp.generated.resources.Res
 import recall.composeapp.generated.resources.back_icon
@@ -52,6 +60,8 @@ import recall.composeapp.generated.resources.back_icon
 
 @Composable
 fun UserNameScreen(
+    viewmodel : AuthViewmodel,
+    snackbarHostState: SnackbarHostState,
     innerPadding: PaddingValues,
     onBackClick: () -> Unit,
     onContinueClick: () -> Unit = {}
@@ -67,6 +77,8 @@ fun UserNameScreen(
         LocalTextSelectionColors provides customTextSelectionColors
     ) {
         UserNameContent(
+            viewmodel = viewmodel,
+            snackbarHostState = snackbarHostState,
             innerPadding = innerPadding,
             name = name,
             onNameChange = {
@@ -80,6 +92,8 @@ fun UserNameScreen(
 
 @Composable
 private fun UserNameContent(
+    viewmodel : AuthViewmodel,
+    snackbarHostState: SnackbarHostState,
     innerPadding: PaddingValues,
     name: String,
     onNameChange: (String) -> Unit,
@@ -88,6 +102,31 @@ private fun UserNameContent(
 ) {
     // Check if name field is filled
     val isButtonEnabled = name.isNotBlank()
+    val uiState by viewmodel.uiState.collectAsStateWithLifecycle()
+    val scope = rememberCoroutineScope()
+
+    LaunchedEffect(uiState){
+        when{
+            uiState.isLoading ->{
+                Napier.i("update user name is loading: ${uiState.errorMessage}")
+            }
+            uiState.navigateToPaywall ->{
+                Napier.i("update user name is successful, nav to home")
+                onContinueClick()
+                viewmodel.resetUiState()
+            }
+            uiState.errorMessage != null ->{
+                Napier.i("update user name failed: ${uiState.errorMessage}")
+                scope.launch {
+                    snackbarHostState.showSnackbar(
+                        message = "update user name failed: ${uiState.errorMessage}"
+                    )
+                }
+                viewmodel.resetUiState()
+            }
+            else -> {}
+        }
+    }
 
     Box(
         modifier = Modifier
@@ -113,7 +152,10 @@ private fun UserNameContent(
                         .size(28.dp)
                         .clip(CircleShape)
                         .align(Alignment.CenterStart)
-                        .clickable { onBackClick() }
+                        .clickable {
+                            onBackClick()
+                            viewmodel.resetUiState()
+                        }
                 )
             }
 
@@ -185,7 +227,10 @@ private fun UserNameContent(
                     text = "Continue",
                     buttonColor = Color.Black,
                     enabled = isButtonEnabled,
-                    onClick = onContinueClick
+                    isLoading = uiState.isLoading,
+                    onClick = {
+                        viewmodel.updateUserName(name)
+                    }
                 )
 
                 Spacer(

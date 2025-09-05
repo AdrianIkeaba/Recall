@@ -23,17 +23,21 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.selection.LocalTextSelectionColors
 import androidx.compose.foundation.text.selection.TextSelectionColors
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -50,21 +54,29 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.ghostdev.recall.ui.components.BaseFilledButton
 import com.ghostdev.recall.ui.components.noRippleClickable
 import com.ghostdev.recall.ui.theme.dmSansFontFamily
 import com.ghostdev.recall.ui.theme.optimaFontFamily
+import com.ghostdev.recall.ui.viewmodels.AuthViewmodel
+import io.github.aakira.napier.Napier
+import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.painterResource
+import org.koin.compose.viewmodel.koinViewModel
 import recall.composeapp.generated.resources.Res
 import recall.composeapp.generated.resources.back_icon
 
 
 @Composable
 fun SignInScreen(
+    viewmodel : AuthViewmodel,
+    snackbarHostState: SnackbarHostState,
     innerPadding: PaddingValues,
     onBackClick: () -> Unit,
     onForgotPasswordClick: () -> Unit = {},
-    onContinueClick: () -> Unit = {},
+    onNavigateToUserName: () -> Unit = {},
+    onNavigateToHome: () -> Unit = {},
     onTermsClick: () -> Unit = {},
     onPrivacyClick: () -> Unit = {}
 ) {
@@ -102,6 +114,8 @@ fun SignInScreen(
         LocalTextSelectionColors provides customTextSelectionColors
     ) {
         SignInContent(
+            viewmodel = viewmodel,
+            snackbarHostState = snackbarHostState,
             innerPadding = innerPadding,
             email = email,
             password = password,
@@ -114,7 +128,8 @@ fun SignInScreen(
             onBackClick = onBackClick,
             annotatedString = annotatedString,
             onForgotPasswordClick = onForgotPasswordClick,
-            onContinueClick = onContinueClick,
+            onNavigateToUserName = onNavigateToUserName,
+            onNavigateToHome = onNavigateToHome,
             onTermsClick = onTermsClick,
             onPrivacyClick = onPrivacyClick
         )
@@ -123,6 +138,8 @@ fun SignInScreen(
 
 @Composable
 private fun SignInContent(
+    viewmodel : AuthViewmodel,
+    snackbarHostState: SnackbarHostState,
     innerPadding: PaddingValues,
     email: String,
     password: String,
@@ -131,12 +148,44 @@ private fun SignInContent(
     annotatedString: AnnotatedString,
     onBackClick: () -> Unit,
     onForgotPasswordClick: () -> Unit,
-    onContinueClick: () -> Unit,
+    onNavigateToUserName: () -> Unit,
+    onNavigateToHome: () -> Unit,
     onTermsClick: () -> Unit,
     onPrivacyClick: () -> Unit
 ) {
     // Check if both fields are filled
     val isButtonEnabled = email.isNotBlank() && password.isNotBlank()
+    val scope = rememberCoroutineScope()
+    val uiState by viewmodel.uiState.collectAsState()
+
+    LaunchedEffect(uiState){
+        when{
+            uiState.isLoading ->{
+                Napier.i("SignIn User is loading1")
+            }
+            uiState.navigateToHome -> {
+                Napier.i("SignIn User is successful, nav to home")
+                onNavigateToHome()
+                viewmodel.resetUiState()
+            }
+            uiState.navigateToNameInput -> {
+                Napier.i("SignIn User is successful, nav to user name")
+                onNavigateToUserName()
+                viewmodel.resetUiState()
+            }
+            uiState.errorMessage != null -> {
+                Napier.i("SignIn User failed: ${uiState.errorMessage}")
+                scope.launch {
+                    snackbarHostState.showSnackbar(
+                        message = "SignIn User failed: ${uiState.errorMessage}"
+                    )
+                }
+                viewmodel.resetUiState()
+            }
+            else -> {}
+        }
+    }
+
 
     Box(
         modifier = Modifier
@@ -290,7 +339,10 @@ private fun SignInContent(
                     text = "Continue",
                     buttonColor = Color.Black,
                     enabled = isButtonEnabled,
-                    onClick = onContinueClick
+                    isLoading = uiState.isLoading,
+                    onClick = {
+                        viewmodel.signInWithEmail(email, password)
+                    }
                 )
 
                 Spacer(modifier = Modifier.weight(1f))

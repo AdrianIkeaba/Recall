@@ -9,6 +9,7 @@ androidx-core = "1.16.0"
 androidx-espresso = "3.6.1"
 androidx-lifecycle = "2.9.1"
 androidx-testExt = "1.2.1"
+buildKonfig = "0.17.1"
 composeMultiplatform = "1.8.2"
 haze = "1.6.10"
 junit = "4.13.2"
@@ -76,6 +77,7 @@ ktor-client-content-negotiation = { module = "io.ktor:ktor-client-content-negoti
 ktor-client-core = { module = "io.ktor:ktor-client-core", version.ref = "ktor" }
 ktor-client-darwin = { module = "io.ktor:ktor-client-darwin", version.ref = "ktor" }
 ktor-client-okhttp = { module = "io.ktor:ktor-client-okhttp", version.ref = "ktor" }
+ktor-client-logging = { module = "io.ktor:ktor-client-logging", version.ref = "ktor" }
 ktor-serialization-kotlinx-json = { module = "io.ktor:ktor-serialization-kotlinx-json", version.ref = "ktor" }
 androidx-datastore = { module = "androidx.datastore:datastore", version.ref = "datastore" }
 androidx-datastore-preferences = { module = "androidx.datastore:datastore-preferences", version.ref = "datastore" }
@@ -91,7 +93,9 @@ supabase-postgrest = { module = "io.github.jan-tennert.supabase:postgrest-kt", v
 supabase-auth = { module = "io.github.jan-tennert.supabase:auth-kt", version = "3.2.2"  }
 supabase-storage = { module = "io.github.jan-tennert.supabase:storage-kt", version = "3.2.2"  }
 supabase-realtime = { module = "io.github.jan-tennert.supabase:realtime-kt", version = "3.2.2"  }
-
+supabase-functions = { module = "io.github.jan-tennert.supabase:functions-kt", version = "3.2.2"  }
+supabase-gotrue = { module = "io.github.jan.supabase:gotrue-kt", version = "3.2.2"  }
+play-services-auth = { module = "com.google.android.gms:play-services-auth", version = "20.7.0"  }
 
 [plugins]
 androidApplication = { id = "com.android.application", version.ref = "agp" }
@@ -105,3 +109,4 @@ room = { id = "androidx.room", version.ref = "room" }
 kotlinxSerialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 googleGmsGoogleServices = { id = "com.google.gms.google-services", version.ref = "googleGmsGoogleServices" }
 googleFirebaseCrashlytics = { id = "com.google.firebase.crashlytics", version.ref = "googleFirebaseCrashlytics" }
+buildKonfig = { id = "com.codingfeline.buildkonfig", version.ref = "buildKonfig" }

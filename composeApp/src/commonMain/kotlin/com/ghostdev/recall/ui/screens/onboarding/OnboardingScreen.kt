@@ -31,6 +31,7 @@ import androidx.compose.ui.unit.sp
 import com.ghostdev.recall.ui.components.BaseFilledButton
 import com.ghostdev.recall.ui.components.BaseOutlinedButton
 import com.ghostdev.recall.ui.theme.optimaFontFamily
+import com.ghostdev.recall.ui.viewmodels.AuthViewmodel
 import org.jetbrains.compose.resources.painterResource
 import recall.composeapp.generated.resources.Res
 import recall.composeapp.generated.resources.onboarding_image
@@ -39,6 +40,7 @@ import recall.composeapp.generated.resources.recall_logo
 @OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
 fun SharedTransitionScope.OnboardingScreen(
+    viewmodel : AuthViewmodel,
     innerPadding: PaddingValues,
     animatedVisibilityScope: AnimatedVisibilityScope,
     onContinueWithEmail: () -> Unit,

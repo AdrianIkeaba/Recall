@@ -52,6 +52,7 @@ import androidx.compose.ui.unit.sp
 import com.ghostdev.recall.ui.components.BaseFilledButton
 import com.ghostdev.recall.ui.theme.dmSansFontFamily
 import com.ghostdev.recall.ui.theme.optimaFontFamily
+import com.ghostdev.recall.ui.viewmodels.AuthViewmodel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.painterResource
@@ -61,6 +62,7 @@ import recall.composeapp.generated.resources.back_icon
 
 @Composable
 fun ForgotPasswordScreen(
+    viewmodel : AuthViewmodel,
     innerPadding: PaddingValues,
     onBackClick: () -> Unit,
     onResetClick: (String, Boolean, Boolean) -> Unit = { _, _, _ -> },
@@ -75,6 +77,7 @@ fun ForgotPasswordScreen(
     ) {
         ForgotPasswordContent(
             innerPadding = innerPadding,
+            viewmodel = viewmodel,
             onBackClick = onBackClick,
             onResetClick = onResetClick,
         )
@@ -84,6 +87,7 @@ fun ForgotPasswordScreen(
 @Composable
 private fun ForgotPasswordContent(
     innerPadding: PaddingValues,
+    viewmodel : AuthViewmodel,
     onBackClick: () -> Unit,
     onResetClick: (String, Boolean, Boolean) -> Unit,
 ) {

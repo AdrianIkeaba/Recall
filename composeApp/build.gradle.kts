@@ -1,5 +1,6 @@
 import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import java.util.Properties
 
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
@@ -12,10 +13,36 @@ plugins {
     alias(libs.plugins.googleFirebaseCrashlytics)
     id("com.google.devtools.ksp")
     id("androidx.room")
+    id("com.codingfeline.buildkonfig")
+//    alias(libs.plugins.buildKonfig)
 }
 
 room {
     schemaDirectory("$projectDir/schemas")
+}
+
+buildkonfig {
+    packageName = "com.ghostdev.recall"
+
+    // Read from local.properties
+    val localPropertiesFile = rootProject.file("local.properties")
+    val localProperties = Properties()
+    if (localPropertiesFile.exists()) {
+        localProperties.load(localPropertiesFile.inputStream())
+    }
+
+    defaultConfigs {
+        buildConfigField(
+            type = com.codingfeline.buildkonfig.compiler.FieldSpec.Type.STRING,
+            name = "SUPABASE_URL",
+            value = "\"${localProperties.getProperty("SUPABASE_URL", "")}\""
+        )
+        buildConfigField(
+            type = com.codingfeline.buildkonfig.compiler.FieldSpec.Type.STRING,
+            name = "SUPABASE_KEY",
+            value = "\"${localProperties.getProperty("SUPABASE_KEY", "")}\""
+        )
+    }
 }
 
 kotlin {
@@ -88,6 +115,7 @@ kotlin {
             implementation(libs.koin.core)
             implementation(libs.koin.compose.viewmodel)
             implementation(libs.koin.compose)
+            implementation("io.insert-koin:koin-androidx-compose-navigation:4.0.4")
 
             // --- Local Storage ---
             implementation(libs.room.runtime)
@@ -101,6 +129,7 @@ kotlin {
             implementation(libs.ktor.client.core)
             implementation(libs.ktor.client.content.negotiation)
             implementation(libs.ktor.serialization.kotlinx.json)
+            implementation(libs.ktor.client.logging)
 
             // --- Image Loading ---
             implementation(libs.coil.compose)
@@ -116,9 +145,16 @@ kotlin {
             implementation(libs.supabase.auth)
             implementation(libs.supabase.storage)
             implementation(libs.supabase.realtime)
+            implementation(libs.supabase.functions)
+            implementation(libs.supabase.gotrue)
+            implementation(libs.play.services.auth)
+
 
             // --- Haze (Glass morphism) ---
             implementation(libs.haze)
+
+            // logging
+            implementation("io.github.aakira:napier:2.7.0")
 
 
         }
@@ -176,4 +212,3 @@ dependencies {
     debugImplementation(compose.uiTooling)
     implementation(libs.kotlinx.coroutines.core)
 }
-

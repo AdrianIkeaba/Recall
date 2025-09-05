@@ -16,6 +16,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import com.ghostdev.recall.ui.viewmodels.AuthViewmodel
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.painterResource
 import recall.composeapp.generated.resources.Res
